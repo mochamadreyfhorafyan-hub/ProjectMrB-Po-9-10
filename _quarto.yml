@@ -8,11 +8,11 @@ project:
     - assets/epub-reader.js
 
 book:
-  title: "Quarto Template"
-  author: "Bakti Siregar, M.Sc."
+  title: "Tugas Statitiska"
+  author: "Mochamad Reyfho Rafyan"
   date: today
   description: "Deskripsi singkat tentang buku"
-  cover-image: images/Cover.png
+  cover-image: images/Cover.jpg
   repo-url: https://github.com/pakardata1/ebook-template-quarto.git
   repo-actions: [edit, issue]
   sidebar:
@@ -30,6 +30,13 @@ book:
     - chapters/bab-1.qmd
     - chapters/bab-2.qmd
     - chapters/bab-3.qmd
+    - chapters/bab-4.qmd
+    - chapters/bab-5.qmd
+    - chapters/bab-6.qmd
+    - chapters/bab-7.qmd
+    - chapters/bab-8.qmd
+    - chapters/bab-9.qmd
+    - chapters/bab-10.qmd
     - references/referensi.qmd
 
 bibliography:
@@ -52,7 +59,7 @@ format:
     include-after-body: assets/hover-preview.html
     include-in-header:
       text: |
-        <meta name="author" content="Bakti Siregar, M.Sc.">
+        <meta name="author" content="Mochamad Reyfho Rafyan">
   pdf:
     documentclass: book
     pdf-engine: xelatex
@@ -61,7 +68,7 @@ format:
     number-sections: true
     toc: true
   epub:
-    cover-image: images/Cover.png
+    cover-image: images/Cover.jpg
 
 execute:
   freeze: auto

@@ -1,5 +1,31 @@
+/* Tema Pasir Emas Utama + Navy + Merah + Angka Kuning Terang untuk Quarto Book */
+:root {
+  --pasir-emas: #d8b66c;          /* Pasir emas utama (sidebar, header tabel, aksen utama) */
+  --pasir-emas-gelap: #594114;    /* Cokelat keemasan tua untuk teks utama & judul agar kontras jelas */
+  --pasir-emas-aksen: #c39d4e;    /* Pasir emas lebih pekat untuk hover & batas */
+  --pasir-emas-latar: #f7f0de;    /* Latar krem keemasan lembut untuk halaman & baris genap */
+  --navy: #0a1f44;                /* Biru tua/navy pengiring */
+  --navy-terang: #16366b;         /* Navy lebih terang untuk aksen & blok kode */
+  --merah: #c81d25;               /* Merah pengiring untuk border & highlight */
+  --merah-gelap: #961118;         /* Merah lebih gelap untuk hover tautan */
+  --kuning-terang: #ffe600;       /* Kuning terang khusus untuk angka-angka */
+  --kuning-angka-teks: #b8860b;   /* Kuning keemasan terang/tegas untuk angka di latar terang */
+  --putih: #ffffff;
+}
+
+html {
+  background-color: var(--pasir-emas-latar);
+}
+
+body {
+  background-color: var(--pasir-emas-latar);
+  color: var(--pasir-emas-gelap);
+  text-align: justify;
+  border-top: 6px solid var(--pasir-emas);
+}
+
 p.caption {
-  color: #777;
+  color: var(--pasir-emas-gelap);
   margin-top: 10px;
 }
 p code {
@@ -13,158 +39,192 @@ pre code {
   white-space: inherit;
 }
 
-
-/* TOC */
-
-.book .book-summary {
-    position: absolute;
-    top: 0;
-    left: -300px;
-    bottom: 0;
-    z-index: 1;
-    width: 300px;
-    color: #FFFFFF;
-    background: #315479;
-    border-right: 1px solid rgba(0,0,0,.15);
+/* Area konten utama */
+main.content,
+#quarto-document-content {
+  background-color: var(--putih);
+  border-radius: 10px;
+  border: 2px solid var(--pasir-emas);
+  box-shadow: 0 0 0 6px rgba(216, 182, 108, 0.25), 0 12px 28px rgba(10, 31, 68, 0.08);
 }
 
-.book .book-summary ul.summary li a, .book .book-summary ul.summary li span {
-    margin: 5px 5px 5px 5px;
-    display: block;
-    padding: 10px 20px 10px 20px;
-    color: #FFFFFF;
-    background: 0 0;
-    text-overflow: ellipsis;
-    overflow: hidden;
-    white-space: nowrap;
-    position: relative;
+/* Judul */
+h1, h2, h3, .title {
+  color: var(--navy);
+}
+h1, .title {
+  border-bottom: 4px solid var(--merah);
+  box-shadow: 0 2px 0 var(--pasir-emas);
+  padding-bottom: 6px;
+}
+h2 {
+  border-bottom: 2px solid var(--merah);
+  box-shadow: 0 1px 0 var(--pasir-emas);
+}
+h3 {
+  border-left: 4px solid var(--merah);
+  padding-left: 8px;
+}
+a {
+  color: var(--navy-terang);
+}
+a:hover {
+  color: var(--merah);
 }
 
-.book .book-summary ul.summary li.active>a {
-    padding-left: 5px;
-    border-radius: 10px 10px 10px 10px;
-    color: #FFFFFF;
-    font-weight: bold;
-    background: rgba(243,242,242,.35);
-    text-decoration: none;
+/* Sidebar / daftar isi */
+#quarto-sidebar {
+  background-color: var(--pasir-emas) !important;
+  border-right: 4px solid var(--merah);
+  box-shadow: 4px 0 16px rgba(89, 65, 20, 0.18);
+  font-family: 'PT Sans', sans-serif;
+  text-align: left;
 }
 
-.book .book-summary ul.summary li a:hover {
-    padding-left: 5px;
-    border-radius: 10px 10px 10px 10px;
-    font-weight: bold;
-    color: #FFFFFF;
-    background: rgba(243,242,242,.40);
-    text-decoration: none;
+#quarto-sidebar .sidebar-title,
+#quarto-sidebar .sidebar-title a,
+#quarto-sidebar .sidebar-item a,
+#quarto-sidebar .sidebar-item-text,
+#quarto-sidebar .sidebar-tools-main a {
+  color: var(--pasir-emas-gelap) !important;
 }
 
-/* Tables */
-
-td, tr, th {
-    color:white !important;
-    background-color: transparent !important;
+#quarto-sidebar .sidebar-title {
+  width: 100%;
+  text-align: center;
 }
 
+#quarto-sidebar .sidebar-link {
+  display: block;
+  width: 100%;
+  padding: 6px 10px;
+  border-left: 4px solid transparent;
+  border-radius: 6px;
+}
+
+#quarto-sidebar .sidebar-link:hover,
+#quarto-sidebar .sidebar-link.active {
+  background-color: var(--navy);
+  border-left-color: var(--merah);
+  color: var(--putih) !important;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+/* Daftar isi di sisi kanan */
+#TOC {
+  border-left: 3px solid var(--pasir-emas);
+  padding-left: 10px;
+}
+
+#TOC .nav-link.active {
+  color: var(--navy) !important;
+  border-left-color: var(--merah) !important;
+  font-weight: bold;
+}
+
+/* Tabel */
 table {
-    border-radius: 10px 10px 10px 10px;
-    color:white !important;
-    background-color: rgb(78, 92, 104) !important;
-    padding: 6px 13px;
-    border: 1px solid #f0f0f0;
+  color: var(--pasir-emas-gelap);
+  background-color: var(--putih);
+  border: 2px solid var(--merah);
+  box-shadow: 0 0 0 4px rgba(216, 182, 108, 0.35);
 }
-
-
+th {
+  color: var(--putih) !important;
+  background-color: var(--pasir-emas-gelap) !important;
+  border-bottom: 3px solid var(--merah) !important;
+}
+td {
+  color: var(--pasir-emas-gelap) !important;
+  padding: 6px 13px;
+}
+tbody tr:nth-child(even) td {
+  background-color: var(--pasir-emas-latar) !important;
+}
 caption {
-    color:black;
+  color: var(--navy);
 }
 
-
-/* source code copy button */
-.copy {
-  width: inherit;
-  background-color: #e2e2e2 ;
-  border: none;
-  border-radius: 2px;
-  float: right;
-  font-size: 60%;
-  padding: 4px 4px 4px 4px;
-  margin-left:5px;
+/* Blok kode */
+div.sourceCode {
+  background-color: var(--navy) !important;
+  color: var(--putih) !important;
+  border-left: 4px solid var(--merah);
+  border-right: 2px solid var(--pasir-emas);
+  border-radius: 6px;
 }
 
-.download {
-  width: inherit;
-  background-color: #e2e2e2 ;
-  border: none;
-  border-radius: 2px;
-  float: right;
-  font-size: 60%;
-  padding: 4px 4px 4px 4px;
+/* Angka-angka di blok kode, output, nomor daftar, dan elemen bernomor */
+div.sourceCode .co,
+div.sourceCode .cn,
+div.sourceCode .dv,
+div.sourceCode .bn,
+div.sourceCode .fl,
+pre.numberSource code span,
+.lineno,
+.listing-number,
+.chapter-number,
+.header-section-number,
+.footnote-number,
+.page-number,
+ol > li::marker {
+  color: var(--kuning-terang) !important;
+  font-weight: bold;
 }
 
-.book .book-header.fixed {
-  font-family: 'Pacifico', sans-serif;
-  background-color:#F2F2F2;
+/* Angka pada sel tabel atau elemen berkelas angka/numerik */
+td.num,
+td.number,
+td.numeric,
+.angka,
+.stat-number,
+.value-number {
+  color: var(--kuning-angka-teks) !important;
+  font-weight: bold;
 }
 
-.title {
-  font-family: 'Pacifico', sans-serif;  
-}
-
-.book .book-summary {
-  font-family:'PT Sans', sans-serif;
-}
-
-.book.font-family-0 {
-    font-family: 'Source Sans Pro', arial, sans-serif;
-}
-
-/*
-.book .book-body .page-wrapper .page-inner {
-  max-width: 980px !important;
-}
-*/
-
-
-body {
-  text-align: justify
-}
-
+/* Foto di sidebar */
 #quarto-sidebar .sidebar-header::before {
   content: "";
   display: block;
-  width: 132px;
+  width: 200px;
   aspect-ratio: 1;
   margin: 1rem auto 1.5rem;
   background: url("../images/author/Reyfho.png") center 26% / cover no-repeat;
-  border: 4px solid #fff;
+  border: 4px solid var(--putih);
   border-radius: 50%;
-  outline: 2px solid #315479;
+  outline: 3px solid var(--merah);
   outline-offset: 3px;
-  box-shadow: 0 0 0 7px rgba(49, 84, 121, 0.12), 0 10px 24px rgba(0, 40, 70, 0.2);
+  box-shadow:
+    0 0 0 7px rgba(200, 29, 37, 0.25),
+    0 0 0 13px rgba(10, 31, 68, 0.28),
+    0 12px 24px rgba(0, 0, 0, 0.28);
 }
 
+/* Foto di bagian Penulis */
 #penulis .quarto-figure-right {
   float: right;
   width: clamp(150px, 24vw, 220px);
   margin: 0 0 1rem 1.5rem;
 }
-
 #penulis .quarto-figure-right figure {
   margin: 0;
 }
-
 #penulis .author-portrait {
   width: 100% !important;
   aspect-ratio: 1;
   object-fit: cover;
   object-position: center 26%;
-  border: 4px solid #fff;
+  border: 4px solid var(--putih);
   border-radius: 50%;
-  outline: 2px solid #315479;
+  outline: 3px solid var(--merah);
   outline-offset: 3px;
-  box-shadow: 0 0 0 7px rgba(49, 84, 121, 0.12), 0 10px 24px rgba(0, 40, 70, 0.2);
+  box-shadow:
+    0 0 0 7px rgba(200, 29, 37, 0.2),
+    0 0 0 13px rgba(216, 182, 108, 0.45),
+    0 12px 24px rgba(10, 31, 68, 0.22);
 }
-
 #penulis .quarto-figure-right figcaption {
   margin-top: 0.75rem;
   text-align: center;
@@ -178,24 +238,11 @@ body {
   }
 }
 
-
-.nocopy {
-        -webkit-touch-callout: none;  /* iOS Safari */   
-	-webkit-user-select: none;    /* Chrome all / Safari all */
-	-khtml-user-select: none;     /* Konqueror */
-	-moz-user-select: none;       /* Firefox all */
-	-ms-user-select: none;        /* IE 10+ */
-	-o-user-select: none;
-	user-select: none;            /* Likely future */
-}
-
-/* NO SELECT + HIGHLIGHT COLOR */
+/* Nonaktifkan seleksi teks */
 * {
+  -webkit-user-select: none;
   user-select: none;
 }
 *::selection {
-  background: none;
-}
-*::-moz-selection {
   background: none;
 }
