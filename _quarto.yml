@@ -1,6 +1,6 @@
 project:
   type: book
-  output-dir: docs-baru
+  output-dir: docs
   resources:
     - .nojekyll
     - images/author/Reyfho.png
@@ -61,3 +61,14 @@ execute:
   echo: true
   warning: false
   message: false
+  project:
+  type: book
+
+book:
+  title: "Tugas Statistika"
+  # ... pengaturan lain yang sudah ada
+
+format:
+  html:
+    theme: cosmo
+    css: custom.css
