@@ -10,24 +10,15 @@ project:
 lang: id
 
 book:
-  title: "Pengantar Statistika"
+  title: "Tugas Statistika"
   author: "Mochamad Reyfho Rafyan"
   date: today
-  description: "Deskripsi singkat tentang Materi pengantar Statistika"
+  description: "Deskripsi Singkat"
   cover-image: images/Cover.jpg
-  repo-url: https://github.com/pakardata1/ebook-template-quarto.git
+  repo-url: https://github.com/mochamadreyfhorafyan-hub/ProjectMrB-Po-9-10
   repo-actions: [edit, issue]
   sidebar:
     logo: images/author/Reyfho.png
-    tools:
-      - icon: file-pdf
-        href: Quarto-Template.pdf
-        text: Pratinjau PDF
-        aria-label: Pratinjau PDF
-      - icon: journal
-        href: epub-reader.html
-        text: Pratinjau EPUB
-        aria-label: Pratinjau EPUB
   chapters:
     - index.qmd
     - chapters/bab-1.qmd
@@ -61,8 +52,6 @@ execute:
   echo: true
   warning: false
   message: false
-  project:
-  type: book
 
 book:
   title: "Tugas Statistika"

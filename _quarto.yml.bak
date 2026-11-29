@@ -1,0 +1,74 @@
+project:
+  type: book
+  output-dir: docs
+  resources:
+    - .nojekyll
+    - images/author/Reyfho.png
+    - epub-reader.html
+    - assets/epub-reader.js
+
+lang: id
+
+book:
+  title: "Pengantar Statistika"
+  author: "Mochamad Reyfho Rafyan"
+  date: today
+  description: "Deskripsi singkat tentang Materi pengantar Statistika"
+  cover-image: images/Cover.jpg
+  repo-url: https://github.com/pakardata1/ebook-template-quarto.git
+  repo-actions: [edit, issue]
+  sidebar:
+    logo: images/author/Reyfho.png
+    tools:
+      - icon: file-pdf
+        href: Quarto-Template.pdf
+        text: Pratinjau PDF
+        aria-label: Pratinjau PDF
+      - icon: journal
+        href: epub-reader.html
+        text: Pratinjau EPUB
+        aria-label: Pratinjau EPUB
+  chapters:
+    - index.qmd
+    - chapters/bab-1.qmd
+    - chapters/bab-2.qmd
+    - chapters/bab-3.qmd
+    - chapters/bab-4.qmd
+    - chapters/bab-5.qmd
+    - chapters/bab-6.qmd
+    - chapters/bab-7.qmd
+    - chapters/bab-8.qmd
+    - references/referensi.qmd
+
+bibliography:
+  - references/book.bib
+  - references/packages.bib
+csl: references/ieee.csl
+link-citations: true
+
+format:
+  html:
+    theme: cosmo
+    css: assets/style.css
+    toc: true
+    toc-depth: 3
+    number-sections: true
+    number-depth: 3
+    code-fold: false
+
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+  message: false
+  project:
+  type: book
+
+book:
+  title: "Tugas Statistika"
+  # ... pengaturan lain yang sudah ada
+
+format:
+  html:
+    theme: cosmo
+    css: custom.css
