@@ -26,7 +26,7 @@ Penulis
 
 ## Penulis 
 
-![](images/author/Reyfho.png){.author-portrait fig-alt="Foto Mochamad Reyfho Rafyan" style="float:right !important; width:1.75in !important; height:1.75in !important; min-width:1.75in !important; max-width:2in !important; border-radius:80% !important; object-fit:cover !important; object-position:center 55% !important; margin:0 0 20px 20px !important;"}
+![](images/author/Reyfho.png){.author-portrait fig-alt="Foto Mochamad Reyfho Rafyan" style="float:right !important; width:1.75in !important; height:1.75in !important; min-width:1.75in !important; max-width:2in !important; border-radius:50% !important; object-fit:cover !important; object-position:center 55% !important; margin:0 0 20px 20px !important; border:4px solid #c81d25 !important; outline:4px solid #0a1f44 !important; outline-offset:3px !important;"}
 
 **[Mochamad Reyfho Rafyan](https://www.linkedin.com/in/mochamad-reyfho-rafyan-0a615a427?utm_source=share_via&utm_content=profile&utm_medium=member_android)** **Akademisi dan peminat sains data**, berfokus pada pemahamanan logika pemrograman, penerapan analisis yang  mencapai hasil yang efektif , dan pengelolahan data yang menjadi  basis wawasan yang bekerja secara optimal. 
 
@@ -34,17 +34,18 @@ Penulis
 
 ## Ucapan Terima Kasih 
 
-Proses penulisan Tempate eBook ini tidak terlepas dari dukungan berbagai pihak. Saya ingin mengucapkan terima kasih kepada:
+Proses penyusunan materi pengantar statistika ini tidak terlepas dari dukungan berbagai pihak. Saya ingin menyampaikan terima kasih kepada:
 
-* **Keluarga** yang selalu memberikan dukungan moral dan semangat tanpa henti.
-* **Rekan-rekan dan Kolaborator** yang telah memberikan masukan, saran, dan kritik yang konstruktif.
-* Institusi dan Organisasi, Khususnya **[ITSB](https://itsb.ac.id/)** yang telah menyediakan sumber daya dan fasilitas yang diperlukan selama proses penelitian dan penulisan.
+Keluarga yang selalu memberikan dukungan moral dan semangat tanpa henti.
+Rekan-rekan dan kolaborator yang telah memberikan masukan, saran, dan kritik yang membangun.
+Bapak Bakti Siregar, dosen ITSB, yang telah membimbing saya dalam menyusun materi pengantar statistika ini.
+Institusi dan organisasi, khususnya ITSB, yang telah menyediakan sumber daya dan fasilitas yang diperlukan selama proses penelitian dan penulisan.
 
-Saya berharap Template eBook ini dapat menjadi referensi yang bermanfaat dan memberikan inspirasi serta pengetahuan baru bagi pembaca. Semoga Ebook ini dapat memenuhi ekspektasi dan kebutuhan para pembaca dan semoga ilmu yang disampaikan dapat bermanfaat bagi semua.
+Saya berharap materi ini dapat menjadi referensi yang bermanfaat serta memberikan inspirasi dan pengetahuan baru bagi pembaca. Semoga materi ini dapat memenuhi harapan dan kebutuhan para pembaca, dan semoga ilmu yang disampaikan dapat bermanfaat bagi semua.
 
 
 ## Masukan & Saran 
 
-Semua masukan dan tanggapan Anda sangat berarti bagi kami untuk memperbaiki Ebook Quarto Template ini kedepannya. Bagi para pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan, dipersilahkan melalui kontak dibawah ini!
+Semua masukan dan tanggapan Anda sangat berarti bagi kami untuk memperbaiki Materi Pengantar Statistika ini ke depannya. Bagi para pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan, dipersilakan melalui kontak di bawah ini!
 
 **Email:** mochamadreyfhorafyan@gmail.com

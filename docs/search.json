@@ -24,7 +24,7 @@
     "href": "index.html#ucapan-terima-kasih",
     "title": "Tugas Statitiska",
     "section": "Ucapan Terima Kasih",
-    "text": "Ucapan Terima Kasih\nProses penulisan Tempate eBook ini tidak terlepas dari dukungan berbagai pihak. Saya ingin mengucapkan terima kasih kepada:\n\nKeluarga yang selalu memberikan dukungan moral dan semangat tanpa henti.\nRekan-rekan dan Kolaborator yang telah memberikan masukan, saran, dan kritik yang konstruktif.\nInstitusi dan Organisasi, Khususnya ITSB yang telah menyediakan sumber daya dan fasilitas yang diperlukan selama proses penelitian dan penulisan.\n\nSaya berharap Template eBook ini dapat menjadi referensi yang bermanfaat dan memberikan inspirasi serta pengetahuan baru bagi pembaca. Semoga Ebook ini dapat memenuhi ekspektasi dan kebutuhan para pembaca dan semoga ilmu yang disampaikan dapat bermanfaat bagi semua.",
+    "text": "Ucapan Terima Kasih\nProses penyusunan materi pengantar statistika ini tidak terlepas dari dukungan berbagai pihak. Saya ingin menyampaikan terima kasih kepada:\nKeluarga yang selalu memberikan dukungan moral dan semangat tanpa henti. Rekan-rekan dan kolaborator yang telah memberikan masukan, saran, dan kritik yang membangun. Bapak Bakti Siregar, dosen ITSB, yang telah membimbing saya dalam menyusun materi pengantar statistika ini. Institusi dan organisasi, khususnya ITSB, yang telah menyediakan sumber daya dan fasilitas yang diperlukan selama proses penelitian dan penulisan.\nSaya berharap materi ini dapat menjadi referensi yang bermanfaat serta memberikan inspirasi dan pengetahuan baru bagi pembaca. Semoga materi ini dapat memenuhi harapan dan kebutuhan para pembaca, dan semoga ilmu yang disampaikan dapat bermanfaat bagi semua.",
     "crumbs": [
       "Kata Pengantar"
     ]
@@ -34,7 +34,7 @@
     "href": "index.html#masukan-saran",
     "title": "Tugas Statitiska",
     "section": "Masukan & Saran",
-    "text": "Masukan & Saran\nSemua masukan dan tanggapan Anda sangat berarti bagi kami untuk memperbaiki Ebook Quarto Template ini kedepannya. Bagi para pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan, dipersilahkan melalui kontak dibawah ini!\nEmail: mochamadreyfhorafyan@gmail.com",
+    "text": "Masukan & Saran\nSemua masukan dan tanggapan Anda sangat berarti bagi kami untuk memperbaiki Materi Pengantar Statistika ini ke depannya. Bagi para pembaca/pengguna yang ingin menyampaikan masukan dan tanggapan, dipersilakan melalui kontak di bawah ini!\nEmail: mochamadreyfhorafyan@gmail.com",
     "crumbs": [
       "Kata Pengantar"
     ]
@@ -1177,26 +1177,6 @@
     "text": "8.14 Referensi Pendukung\nMateri ini merangkum konsep dasar uji hipotesis (fundamentals of hypothesis testing) yang umum dibahas pada buku teks pengantar statistika bisnis/data science. Mahasiswa disarankan melengkapi pemahaman dengan merujuk pada:\n\nModul/slide perkuliahan “Introduction to Statistics (SDT-1102)” – Pertemuan 10: Konsep dan Uji Hipotesis.\nWasserstein, R. L., & Lazar, N. A. (2016). The ASA Statement on p-Values: Context, Process, and Purpose. The American Statistician, 70(2), 129–133.\nBuku teks pengantar statistika pada bab Fundamentals of Hypothesis Testing: One-Sample Tests.\nDokumentasi resmi R: ?pnorm, ?qnorm, ?p.adjust, ?polygon (dapat diakses langsung di R/RStudio).",
     "crumbs": [
       "<span class='chapter-number'>8</span>  <span class='chapter-title'>Konsep dan Uji Hipotesis</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/bab-9.html",
-    "href": "chapters/bab-9.html",
-    "title": "1 JUDUL BAB 9",
-    "section": "",
-    "text": "1 JUDUL BAB 9",
-    "crumbs": [
-      "<span class='chapter-number'>9</span>  <span class='chapter-title'>bab-9.html</span>"
-    ]
-  },
-  {
-    "objectID": "chapters/bab-10.html",
-    "href": "chapters/bab-10.html",
-    "title": "1 Judul Bab 10",
-    "section": "",
-    "text": "1 Judul Bab 10",
-    "crumbs": [
-      "<span class='chapter-number'>10</span>  <span class='chapter-title'>bab-10.html</span>"
     ]
   }
 ]

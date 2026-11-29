@@ -1,23 +1,52 @@
-﻿# Penilaian Tengah Semester
+﻿---
+title: "Penilaian Tengah Semester: Summary dan Analisis EDA"
+author: "Mochamad Reyfho Rafyan"
+date: "`r format(Sys.Date(), '%B %d, %Y')`"
+---
 
-*Summary dan Analisis EDA*
-
-```{=html}
 <div style="text-align:center;">
-<img class="zoom-img" src="../images/author/Reyfho.png" alt="Foto Mochamad Reyfho Rafyan" style="width:250px; height:250px; object-fit:cover; object-position:center 25%; border-radius:50%; border:2px solid #2c3e50; display:block; margin:20px auto;">
-<p style="text-align:center; font-size:22px; font-weight:bold;">Mochamad Reyfho Rafyan</p>
-<p style="text-align:center; font-size:14px;">
-<a href="https://www.linkedin.com/in/mochamad-reyfho-rafyan-0a615a427" target="_blank">LinkedIn</a> |
 
-<a href="https://github.com/mochamadreyfhorafyan-hub" target="_blank">GitHub</a> |
+<img class="zoom-img"
+     src="https://media.licdn.com/dms/image/v2/D5603AQHyX7Gei840eQ/profile-displayphoto-crop_800_800/B56aBCJk4sHIAI-/0/1787816202353?e=1797465600&v=beta&t=ycPw5j7TmMtQliyiDm7fY_j6QO7rnL84fsoLNk8xlIE"
+     style="width:250px;height:250px;border-radius:50%;
+            border:2px solid #2c3e50;
+            display:block;margin:auto;" />
 
-<a href="mailto:mochamadreyfhorafyan@gmail.com">Email</a>
+
+<h3 class="zoom-text" style="margin-top:12px;">Mochamad Reyfho Rafyan </h3>
+
+<p style="text-align:center;font-size:14px;margin-top:3px;">
+<a class="zoom-link" href="https://www.linkedin.com/in/mochamad-reyfho-rafyan-0a615a427?utm_source=share_via&utm_content=profile&utm_medium=member_android" target="_blank" rel="noopener noreferrer" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/174/174857.png"
+       style="width:16px;height:16px;vertical-align:middle;"> LinkedIn
+</a>
+<span style="margin:0 6px;">|</span>
+<a class="zoom-link" href="https://github.com/mochamadreyfhorafyan-hub" target="_blank" rel="noopener noreferrer"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/25/25231.png"
+       style="width:16px;height:16px;vertical-align:middle;"> GitHub
+</a>
+<span style="margin:0 6px;">|</span>
+<a class="zoom-link" href="mailto:mochamadreyfhorafyan@gmail.com"
+   style="display:inline-block;margin:0 8px;text-decoration:none;white-space:nowrap;">
+  <img class="zoom-icon" src="https://cdn-icons-png.flaticon.com/512/732/732200.png"
+       style="width:16px;height:16px;vertical-align:middle;"> Email
+</a>
 </p>
-<p style="max-width:520px; margin:10px auto; text-align:center; font-size:14px;">
-<strong>Akademisi dan peminat sains data</strong>, berfokus pada pemahaman logika pemrograman, penerapan analisis yang mencapai hasil yang efektif, dan pengelolaan data yang menjadi basis wawasan yang bekerja secara optimal.
+
+<p class="zoom-text" style="max-width:520px;margin:10px auto;text-align:center;
+          font-size:13.8px;line-height:1.5;color:#333;">
+**Akademisi dan peminat sains data**, berfokus pada pemahamanan logika pemrograman,
+penerapan analisis yang  mencapai hasil yang efektif ,
+dan pengelolahan data yang menjadi  basis wawasan yang bekerja secara optimal.
 </p>
+
 </div>
-```
+
+<hr style="border: 2px solid black; width: 50%; margin: 50px auto;">
+
+---
 
 ## Soal 1: Ringkasan Materi Minggu 1-7
 

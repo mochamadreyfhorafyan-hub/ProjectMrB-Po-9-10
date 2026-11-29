@@ -1,21 +1,24 @@
 project:
   type: book
-  output-dir: docs
+  output-dir: docs-baru
   resources:
     - .nojekyll
-    - images/author/Bakti.png
+    - images/author/Reyfho.png
     - epub-reader.html
     - assets/epub-reader.js
 
+lang: id
+
 book:
-  title: "Tugas Statitiska"
+  title: "Pengantar Statistika"
   author: "Mochamad Reyfho Rafyan"
   date: today
-  description: "Deskripsi singkat tentang buku"
+  description: "Deskripsi singkat tentang Materi pengantar Statistika"
   cover-image: images/Cover.jpg
   repo-url: https://github.com/pakardata1/ebook-template-quarto.git
   repo-actions: [edit, issue]
   sidebar:
+    logo: images/author/Reyfho.png
     tools:
       - icon: file-pdf
         href: Quarto-Template.pdf
@@ -35,8 +38,6 @@ book:
     - chapters/bab-6.qmd
     - chapters/bab-7.qmd
     - chapters/bab-8.qmd
-    - chapters/bab-9.qmd
-    - chapters/bab-10.qmd
     - references/referensi.qmd
 
 bibliography:
@@ -54,26 +55,9 @@ format:
     number-sections: true
     number-depth: 3
     code-fold: false
-    smooth-scroll: true
-    link-external-newwindow: true
-    include-after-body: assets/hover-preview.html
-    include-in-header:
-      text: |
-        <meta name="author" content="Mochamad Reyfho Rafyan">
-  pdf:
-    documentclass: book
-    pdf-engine: xelatex
-    keep-tex: true
-    include-in-header: assets/preamble.tex
-    number-sections: true
-    toc: true
-  epub:
-    cover-image: images/Cover.jpg
 
 execute:
   freeze: auto
   echo: true
   warning: false
   message: false
-
-lang: id

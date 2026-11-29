@@ -400,18 +400,17 @@ knitr::kable(rbind(
 ), caption = "Selisih 0,2 gram: tidak signifikan vs sangat signifikan")
 ```
 
-Selisih 0,2 gram per kemasan (0,08%) kemungkinan **tidak penting secara praktis**, meskipun signifikan secara statistik pada $n = 100.000$. Karena itu, selalu laporkan **besar efek** (selisih dan selang kepercayaannya), bukan hanya *p-value*.
+Hasil ini menunjukkan bahwa signifikansi statistik sangat bergantung pada ukuran sampel. Pada n = 36, selisih 0,2 gram tidak cukup kuat untuk ditolak (z = -0,2; p-value = 0,8415), sehingga kita gagal menolak H₀. Pada n = 100.000, selisih yang sama menjadi sangat signifikan (z = -10,54; p-value ≈ 0,0000), sehingga H₀ ditolak. Namun, selisih 0,2 gram hanya sekitar 0,08% dari berat kemasan, jadi secara praktis hampir tidak berarti bagi konsumen maupun produsen. Oleh karena itu, dalam laporan sebaiknya kita juga menyertakan besar efek, yaitu selisih dan selang kepercayaannya, bukan hanya p-value. Keputusan akhir tetap harus mempertimbangkan apakah selisih tersebut penting dalam konteks nyata.
 
 ### Miskonsepsi tentang P-Value
 
 | Pernyataan | Benar/Salah | Penjelasan |
 |---|:---:|---|
-| “$p = 0{,}016$ berarti peluang $H_0$ benar adalah 1,6%.” | **Salah** | *P-value* dihitung **dengan asumsi** $H_0$ benar; ia bukan peluang $H_0$ benar |
-| “$p = 0{,}016$ berarti peluang hasil ini terjadi karena kebetulan adalah 1,6%.” | **Salah** | Sama dengan di atas, dengan kata-kata berbeda |
-| “$p > 0{,}05$ membuktikan tidak ada efek.” | **Salah** | Bisa jadi *power* rendah (sampel kecil) |
-| “$p$ yang lebih kecil berarti efeknya lebih besar.” | **Salah** | *P-value* dipengaruhi besar efek **dan** ukuran sampel |
-| “$p = 0{,}049$ dan $p = 0{,}051$ memberi bukti yang sangat berbeda.” | **Salah** | Keduanya menunjukkan kekuatan bukti yang hampir sama |
-| “Jika $H_0$ benar, *p-value* kurang dari 0,05 terjadi sekitar 5% dari waktu.” | **Benar** | Inilah makna $\alpha$ |
+| “$p = 0{,}016$ berarti peluang $H_0$ benar adalah 1,6%.” | **Salah** | *P-value* dihitung **dengan asumsi** $H_0$ benar, bukan mengukur seberapa besar peluang $H_0$ itu benar. Angka 1,6% ini menunjukkan seberapa kecil peluang munculnya data seekstrem ini (atau lebih ekstrem) jika seandainya $H_0$ memang berlaku. |
+| “$p = 0{,}016$ berarti peluang hasil ini terjadi karena kebetulan adalah 1,6%.” | **Salah** | Ini keliru karena *p-value* bukan peluang kebetulan acak secara umum, melainkan peluang munculnya data dengan asumsi $H_0$ benar. Dalam uji hipotesis, "kebetulan" diartikan sebagai variasi acak di bawah kondisi $H_0$, jadi *p-value* tidak langsung menyatakan probabilitas bahwa hasil riset murni kebetulan. |
+| “$p > 0{,}05$ membuktikan tidak ada efek.” | **Salah** | Gagal menolak $H_0$ bukan berarti efeknya pasti nol. Bisa jadi *statistical power*-nya rendah—misalnya karena ukuran sampel terlalu kecil, variansi data tinggi, atau efeknya memang kecil sehingga sulit terdeteksi pada sampel tersebut. |
+| “$p$ yang lebih kecil berarti efeknya lebih besar.” | **Salah** | *P-value* tidak hanya bergantung pada besarnya efek (*effect size*), tetapi juga pada ukuran sampel ($n$) dan variabilitas data. Sampel yang sangat besar bisa menghasilkan *p-value* sangat kecil meskipun efek sebenarnya kecil secara praktis. |
+| “$p = 0{,}049$ dan $p = 0{,}051$ memberi bukti yang sangat berbeda.” | **Salah** | Secara statistik, kekuatan bukti dari $p = 0{,}049$ dan $p = 0{,}051$ hampir sama saja—keduanya berada di area abu-abu dekat batas ambang. Batas $0{,}05$ hanyalah kesepakatan praktis untuk mengambil keputusan, bukan jurang pemisah mutlak antar bukti. |
 
 ### Bahaya Uji Berganda (P-Hacking)
 
@@ -432,7 +431,46 @@ p20 <- replicate(20, { x <- rnorm(30, 0, 1); 2 * (1 - pnorm(abs(mean(x) / (1 / s
 sum(p20 <= 0.05)
 ```
 
-Dengan 20 uji independen, peluang setidaknya satu hasil “signifikan” padahal semua $H_0$ benar adalah sekitar 64%. Solusi sederhana adalah **koreksi Bonferroni**: pakai $\alpha/k$ untuk setiap uji (misalnya $0{,}05/20 = 0{,}0025$), atau tetapkan satu hipotesis utama sebelum melihat data.
+Berdasarkan perhitungan simulasi di atas, saat kita melakukan satu pengujian dengan taraf signifikansi 
+𝛼
+=
+0,05
+α=0,05, peluang terjadinya kesalahan positif palsu (false positive) hanyalah 5%, tetapi risiko ini terakumulasi secara drastis menjadi 
+1
+−
+(
+1
+−
+0,05
+)
+20
+≈
+64,2
+%
+1−(1−0,05) 
+20
+ ≈64,2% ketika dilakukan 20 kali uji independen sekaligus. Artinya, meskipun seluruh hipotesis nol (
+𝐻
+0
+H 
+0
+​
+ ) sebenarnya benar dan tidak ada efek nyata di dunia nyata, kita tetap memiliki peluang lebih dari 64% untuk menemukan minimal satu hasil yang tampak “signifikan” semata-mata karena faktor kebetulan acak. Fenomena inilah yang menjadi inti bahaya p-hacking, yakni ketika peneliti mencoba berbagai uji atau variabel berulang kali sampai menemukan angka 
+𝑝
+≤
+0,05
+p≤0,05 lalu mengklaimnya sebagai temuan valid. Oleh karena itu, penerapan koreksi Bonferroni dengan memperketat batas signifikansi menjadi 
+𝛼
+/
+𝑘
+α/k (seperti 
+0,05
+/
+20
+=
+0,0025
+0,05/20=0,0025) atau menetapkan satu hipotesis utama sejak awal sangat krusial untuk menjaga tingkat kesalahan keseluruhan tetap terkendali di bawah 5%.   
+
 
 ```{r}
 sum(p20 <= 0.05 / 20)
@@ -456,10 +494,10 @@ round(c(n = length(tss), Mean = mean(tss), SD = sd(tss), Median = median(tss)), 
 
 Ada dua cara merumuskan hipotesis, dan pilihannya **bukan sekadar teknis**:
 
-| Rumusan | $H_0$ | $H_1$ | Artinya |
-|---|---|---|---|
-| **A** (praduga patuh) | $\mu \le 50$ | $\mu > 50$ | Perusahaan dianggap patuh sampai ada bukti kuat melanggar |
-| **B** (praduga melanggar) | $\mu \ge 50$ | $\mu < 50$ | Perusahaan harus membuktikan dirinya patuh |
+Rumusan | $H_0$ | $H_1$ | Artinya |
+|---|:---:|:---:|---|
+| **A** (praduga patuh) | $\mu \le 50$ | $\mu > 50$ | Perusahaan diasumsikan telah mematuhi aturan sejak awal (rata-rata parameter $\mu$ berada dalam batas aman $\le 50$), sehingga regulator atau pihak penguji yang menanggung beban pembuktian untuk mengumpulkan bukti statistik yang sangat kuat guna membuktikan bahwa perusahaan benar-benar melanggar batas ($\mu > 50$). |
+| **B** (praduga melanggar) | $\mu \ge 50$ | $\mu < 50$ | Perusahaan diasumsikan berada dalam kondisi melanggar atau tidak aman sejak awal ($\mu \ge 50$), sehingga perusahaanlah yang menanggung beban pembuktian untuk menyajikan bukti empiris yang kuat dan meyakinkan bahwa operasionalnya benar-benar patuh dan aman ($\mu < 50$) sebelum diizinkan beroperasi. |
 
 ### Langkah 2–4: Menjalankan Kedua Rumusan
 
@@ -472,10 +510,10 @@ knitr::kable(rbind(
 
 ### Langkah 5: Konsekuensi Kesalahan
 
-| Rumusan | Kesalahan Tipe I | Kesalahan Tipe II |
-|---|---|---|
-| A | Perusahaan patuh dinyatakan melanggar (sanksi tidak adil) | Pelanggaran lolos (**lingkungan dirugikan**) |
-| B | Perusahaan melanggar dinyatakan patuh (**lingkungan dirugikan**) | Perusahaan patuh gagal membuktikan kepatuhannya |
+| Rumusan | Kesalahan Tipe I ($\alpha$) | Kesalahan Tipe II ($\beta$) |
+|:---:|---|---|
+| **A** | Perusahaan patuh dinyatakan melanggar (sanksi tidak adil) | Pelanggaran lolos (**lingkungan dirugikan**) |
+| **B** | Perusahaan melanggar dinyatakan patuh (**lingkungan dirugikan**) | Perusahaan patuh gagal membuktikan kepatuhannya |
 
 ```{r}
 # Power rumusan A untuk mendeteksi pelanggaran nyata sebesar 5 mg/L (mu = 55)
@@ -486,21 +524,23 @@ round(c(Power_n30 = power_kanan(55, 50, 12, 30), Power_n60 = power_kanan(55, 50,
 
 ### Pertanyaan Diskusi dan Jawaban
 
+### Diskusi & Evaluasi Studi Kasus
+
 **1. Apa kesimpulan rumusan A?**
 
-*P-value* = 0.0766. Pada taraf 5% bukti belum cukup untuk menyatakan rata-rata TSS melebihi 50 mg/L, meskipun rata-rata sampel di atas baku mutu.
+Dengan nilai *p-value* sebesar $0{,}0766$ (yang lebih besar dari batas signifikansi $\alpha = 0{,}05$), data yang dikumpulkan belum memberikan bukti statistik yang cukup kuat untuk menyimpulkan bahwa rata-rata TSS melebihi baku mutu $50\text{ mg/L}$. Meskipun rata-rata pada sampel tercatat berada di atas angka $50\text{ mg/L}$, selisih tersebut masih bisa dianggap sebagai variasi acak sampel pada taraf keyakinan 95%, sehingga perusahaan belum dapat dinyatakan melanggar.
 
 **2. Mengapa rumusan B lebih “protektif” terhadap lingkungan?**
 
-Pada rumusan B, kesalahan yang dikendalikan ketat ($\alpha = 5\%$) adalah **menyatakan patuh padahal melanggar**. Beban pembuktian ada pada perusahaan: rata-rata sampel harus cukup jauh **di bawah** 50 mg/L agar dinyatakan patuh. Pada data ini, rumusan B jelas gagal membuktikan kepatuhan.
+Rumusan B menempatkan dugaan pelanggaran sebagai posisi awal ($H_0$), sehingga kesalahan yang dikendalikan secara ketat oleh batas $\alpha = 5\%$ adalah risiko menyatakan perusahaan patuh padahal sebenarnya melanggar. Akibatnya, beban pembuktian sepenuhnya berada di pundak perusahaan: mereka harus menyajikan data dengan rata-rata yang cukup jauh di bawah $50\text{ mg/L}$ untuk meyakinkan regulator bahwa operasionalnya benar-benar aman. Pada kasus data ini, karena rata-rata sampel justru berada di atas $50\text{ mg/L}$, perusahaan jelas gagal membuktikan kepatuhannya dan lingkungan tetap terlindungi dari risiko pelolosan pencemaran.
 
 **3. Mengapa *power* penting bagi regulator?**
 
-Dengan rumusan A dan $n = 30$, pelanggaran nyata sebesar 5 mg/L hanya terdeteksi sekitar 74% dari waktu. Sisanya lolos. Menambah sampel menjadi 60 menaikkan *power* menjadi sekitar 94%. Keputusan jumlah sampel pemantauan adalah keputusan tentang **seberapa sering pelanggaran boleh lolos**.
+*Statistical power* mencerminkan kemampuan alat uji untuk mendeteksi pelanggaran yang memang benar-benar terjadi di lapangan. Pada rumusan A dengan ukuran sampel $n = 30$, pelanggaran nyata sebesar $5\text{ mg/L}$ di atas ambang batas hanya mampu terdeteksi sekitar 74% dari waktu, yang berarti ada risiko sekitar 26% pelanggaran tersebut lolos begitu saja tanpa sanksi. Ketika jumlah sampel ditambah menjadi $n = 60$, daya deteksi (*power*) melonjak hingga sekitar 94%, sehingga penentuan ukuran sampel dalam pemantauan lingkungan pada dasarnya adalah keputusan kebijakan tentang seberapa besar peluang lolosnya pelanggaran yang masih dapat ditoleransi.
 
 **4. Apa pelajaran umumnya?**
 
-Rumusan $H_0$ menentukan **siapa yang diuntungkan oleh keraguan**. Pilihan itu harus didasarkan pada konsekuensi kesalahan di dunia nyata, ditetapkan **sebelum** data dilihat, dan dilaporkan secara terbuka.
+Cara kita merumuskan hipotesis nol ($H_0$) secara langsung menentukan pihak mana yang akan diuntungkan ketika data sampel berada di area abu-abu atau mengandung keraguan. Oleh karena itu, perumusan hipotesis tidak boleh sekadar mengikuti kebiasaan teknis, melainkan harus mempertimbangkan dampak nyata dari kesalahan pengambilan keputusan di lapangan, ditetapkan secara objektif **sebelum** data dilihat, serta dilaporkan secara transparan kepada publik.
 
 ## Latihan Mandiri
 
@@ -518,7 +558,7 @@ round(c(n = length(umur), Mean = mean(umur), SD = sd(umur)), 3)
 
 Lembaga konsumen curiga umur baterai **kurang dari** yang diklaim.
 
-**Jawaban:** $H_0: \mu \ge 20$ jam (klaim benar); $H_1: \mu < 20$ jam (klaim berlebihan). Uji satu arah kiri.
+**Konteks:** Produsen mengklaim baterai ponselnya bertahan **rata-rata 20 jam** pemakaian normal. Lembaga konsumen menguji 40 unit. Dari spesifikasi pengujian standar, $\sigma = 2{,}5$ jam.
 
 #### Tugas 2: Hitung statistik uji, nilai kritis, dan *p-value* ($\alpha = 0{,}05$)
 
@@ -529,7 +569,7 @@ hasil_lat
 
 #### Tugas 3: Ambil keputusan dan tuliskan kesimpulan dalam konteks
 
-**Jawaban:** statistik uji $z$ = -2.1251 dengan *p-value* 0.01679. Karena p-value kurang dari 0,05, H0 ditolak: terdapat bukti yang cukup bahwa rata-rata umur baterai kurang dari 20 jam seperti yang diklaim.
+**Jawaban:** Dari hasil pengujian 40 unit ponsel, diperoleh nilai statistik uji $z = -2{,}1251$ dengan *p-value* sebesar $0{,}01679$ (sekitar 1,68%). Angka ini menunjukkan bahwa jika klaim produsen (20 jam) memang benar, peluang mendapatkan hasil pengujian serendah ini hanyalah 1,68%—terlalu kecil untuk dianggap sekadar kebetulan. Karena nilai *p-value* tersebut lebih kecil dari batas toleransi kesalahan $\alpha = 0{,}05$ (5%), maka **$H_0$ ditolak**: terdapat bukti statistik yang cukup kuat bahwa **rata-rata daya tahan baterai ponsel sebenarnya kurang dari 20 jam**, sehingga klaim produsen terbukti berlebihan.
 
 #### Tugas 4: Bagaimana keputusannya jika $\alpha = 0{,}01$?
 
@@ -537,7 +577,7 @@ hasil_lat
 uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri", alpha = 0.01)
 ```
 
-**Jawaban:** pada $\alpha = 0{,}01$ nilai kritisnya -2.326, sehingga keputusannya menjadi **Gagal menolak H0**. Keputusan dapat berubah menurut $\alpha$ – itulah sebabnya $\alpha$ harus ditetapkan **sebelum** melihat data, dan *p-value* sebaiknya dilaporkan apa adanya agar pembaca dapat menilai sendiri kekuatan buktinya.
+**Jawaban:** Jika batas toleransi kesalahan diperketat menjadi $\alpha = 0{,}01$ (1%), batas wilayah penolakan (*nilai kritis*) bergeser menjadi $z = -2{,}326$. Karena nilai statistik uji dari sampel kita adalah $z = -2{,}1251$ (yang belum melewati batas $-2{,}326$) serta nilai *p-value* sebesar $0{,}01679$ lebih besar daripada $0{,}01$, maka keputusannya berubah menjadi **gagal menolak $H_0$**—artinya, pada standar kehati-hatian 99%, bukti yang ada belum cukup ekstrem untuk membantah klaim produsen. Perubahan keputusan ini menunjukkan bahwa kesimpulan uji hipotesis sangat bergantung pada standar $\alpha$ yang dipilih, sehingga $\alpha$ wajib ditetapkan secara objektif **sebelum** data dianalisis agar tidak terjadi manipulasi kriteria, sementara *p-value* tetap harus dilaporkan apa adanya supaya pembaca dapat menilai sendiri seberapa kuat bukti tersebut.
 
 #### Tugas 5: Jelaskan kesalahan Tipe I dan II dalam konteks ini
 
@@ -545,7 +585,7 @@ uji_z(mean(umur), mu0 = 20, sigma = 2.5, n = 40, arah = "kiri", alpha = 0.01)
 
 #### Tugas 6 (Tantangan): Power dan ukuran sampel
 
-Hitung *power* uji ini untuk mendeteksi umur sebenarnya 19 jam, lalu tentukan $n$ agar *power*-nya 90%.
+*Jawaban:** Pada skenario ini, kita ingin mengukur seberapa peka pengujian kita ($\alpha = 0{,}05$, uji satu arah kiri, $\sigma = 2{,}5$ jam, dan $n = 40$) dalam menangkap kenyataan jika umur rata-rata baterai sebenarnya hanyalah $\mu_1 = 19$ jam (selisih $\delta = 1$ jam lebih rendah dari klaim $\mu_0 = 20$ jam).
 
 ```{r}
 power_kiri <- function(mu_benar, mu0, sigma, n, alpha = 0.05)
@@ -557,7 +597,7 @@ round(power_kiri(19, 20, 2.5, 40), 3)
 ceiling(((qnorm(0.95) + qnorm(0.90)) * 2.5 / 1)^2)   # n satu arah, power 90%
 ```
 
-**Jawaban:** dengan 40 unit, selisih 1 jam terdeteksi sekitar 81% dari waktu. Untuk *power* 90% dibutuhkan sekitar 54 unit.
+**Jawaban:Pada ukuran **40 unit**, selisih waktu sebesar **1 jam** mampu terdeteksi sekitar **81%** dari waktu pengamatan. Apabila target kekuatan uji (*statistical power*) dinaikkan menjadi **90%**, dibutuhkan sekitar **54 unit**.
 
 ### Latihan Tambahan (Self-Check)
 
@@ -673,4 +713,5 @@ Materi ini merangkum konsep dasar uji hipotesis (*fundamentals of hypothesis tes
 - Wasserstein, R. L., & Lazar, N. A. (2016). The ASA Statement on p-Values: Context, Process, and Purpose. *The American Statistician*, 70(2), 129–133.
 - Buku teks pengantar statistika pada bab *Fundamentals of Hypothesis Testing: One-Sample Tests*.
 - Dokumentasi resmi R: `?pnorm`, `?qnorm`, `?p.adjust`, `?polygon` (dapat diakses langsung di R/RStudio).
+
 
